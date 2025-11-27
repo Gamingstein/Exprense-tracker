@@ -276,35 +276,42 @@ class SplashScreen(Screen):
 
     CSS = """
     SplashScreen {
-        background: $background;
+        background: #1a1a2e;
+        align: center middle;
     }
 
     #splash-container {
         width: 100%;
         height: 100%;
         align: center middle;
+        content-align: center middle;
     }
 
     #splash-content {
         width: auto;
         height: auto;
+        content-align: center middle;
     }
 
     #splash-logo {
-        color: $primary;
+        color: #00d9ff;
+        text-align: center;
+        width: 100%;
     }
 
     #splash-subtitle {
         text-align: center;
-        color: $text-muted;
+        color: #e94560;
         padding-top: 1;
+        width: 100%;
     }
 
     #splash-hint {
         text-align: center;
-        color: $success;
+        color: #00ff88;
         padding-top: 2;
         text-style: bold;
+        width: 100%;
     }
     """
 
