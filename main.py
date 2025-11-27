@@ -234,26 +234,30 @@ class DatabaseError(Exception):
 # =============================================================================
 
 # ASCII Art Logo
-SPLASH_LOGO = """
-╔═══════════════════════════════════════════════════════════════════╗
-║                                                                   ║
-║   ███████╗██╗  ██╗██████╗ ███████╗███╗   ██╗███████╗███████╗      ║
-║   ██╔════╝╚██╗██╔╝██╔══██╗██╔════╝████╗  ██║██╔════╝██╔════╝      ║
-║   █████╗   ╚███╔╝ ██████╔╝█████╗  ██╔██╗ ██║███████╗█████╗        ║
-║   ██╔══╝   ██╔██╗ ██╔═══╝ ██╔══╝  ██║╚██╗██║╚════██║██╔══╝        ║
-║   ███████╗██╔╝ ██╗██║     ███████╗██║ ╚████║███████║███████╗      ║
-║   ╚══════╝╚═╝  ╚═╝╚═╝     ╚══════╝╚═╝  ╚═══╝╚══════╝╚══════╝      ║
-║                                                                   ║
-║            ████████╗██████╗  █████╗  ██████╗██╗  ██╗███████╗██████╗║
-║            ╚══██╔══╝██╔══██╗██╔══██╗██╔════╝██║ ██╔╝██╔════╝██╔══██╗
-║               ██║   ██████╔╝███████║██║     █████╔╝ █████╗  ██████╔╝║
-║               ██║   ██╔══██╗██╔══██║██║     ██╔═██╗ ██╔══╝  ██╔══██╗║
-║               ██║   ██║  ██║██║  ██║╚██████╗██║  ██╗███████╗██║  ██║║
-║               ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝║
-║                                                                   ║
-║                     Created by Gamingstein                        ║
-║                                                                   ║
-╚═══════════════════════════════════════════════════════════════════╝
+SPLASH_LOGO = """\
+[bold cyan]
+  ███████╗██╗  ██╗██████╗ ███████╗███╗   ██╗███████╗███████╗
+  ██╔════╝╚██╗██╔╝██╔══██╗██╔════╝████╗  ██║██╔════╝██╔════╝
+  █████╗   ╚███╔╝ ██████╔╝█████╗  ██╔██╗ ██║███████╗█████╗
+  ██╔══╝   ██╔██╗ ██╔═══╝ ██╔══╝  ██║╚██╗██║╚════██║██╔══╝
+  ███████╗██╔╝ ██╗██║     ███████╗██║ ╚████║███████║███████╗
+  ╚══════╝╚═╝  ╚═╝╚═╝     ╚══════╝╚═╝  ╚═══╝╚══════╝╚══════╝
+
+  ████████╗██████╗  █████╗  ██████╗██╗  ██╗███████╗██████╗
+  ╚══██╔══╝██╔══██╗██╔══██╗██╔════╝██║ ██╔╝██╔════╝██╔══██╗
+     ██║   ██████╔╝███████║██║     █████╔╝ █████╗  ██████╔╝
+     ██║   ██╔══██╗██╔══██║██║     ██╔═██╗ ██╔══╝  ██╔══██╗
+     ██║   ██║  ██║██║  ██║╚██████╗██║  ██╗███████╗██║  ██║
+     ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝
+[/bold cyan]
+
+[bold magenta]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/bold magenta]
+
+[bold yellow]            ✨ Created by Gamingstein ✨[/bold yellow]
+
+[dim]         A Production-Grade TUI Expense Tracker[/dim]
+
+[bold green]            Press any key to continue...[/bold green]
 """
 
 # Default categories for expenses
@@ -274,74 +278,43 @@ DEFAULT_CATEGORIES = [
 class SplashScreen(Screen):
     """Splash screen displayed on application startup."""
 
-    CSS = """
-    SplashScreen {
-        background: #1a1a2e;
-        align: center middle;
-    }
-
-    #splash-container {
-        width: 100%;
-        height: 100%;
-        align: center middle;
-        content-align: center middle;
-    }
-
-    #splash-content {
-        width: auto;
-        height: auto;
-        content-align: center middle;
-    }
-
-    #splash-logo {
-        color: #00d9ff;
-        text-align: center;
-        width: 100%;
-    }
-
-    #splash-subtitle {
-        text-align: center;
-        color: #e94560;
-        padding-top: 1;
-        width: 100%;
-    }
-
-    #splash-hint {
-        text-align: center;
-        color: #00ff88;
-        padding-top: 2;
-        text-style: bold;
-        width: 100%;
-    }
-    """
-
     BINDINGS = [
-        Binding("enter", "continue", "Continue"),
-        Binding("space", "continue", "Continue"),
-        Binding("escape", "continue", "Continue"),
+        Binding("any", "dismiss_splash", "", show=False),
     ]
 
     def compose(self) -> ComposeResult:
         """Compose the splash screen."""
-        with Container(id="splash-container"):
-            with Vertical(id="splash-content"):
-                yield Static(SPLASH_LOGO, id="splash-logo")
-                yield Static(
-                    "A Production-Grade TUI Expense Tracker",
-                    id="splash-subtitle",
-                )
-                yield Static(
-                    "Press ENTER to continue...",
-                    id="splash-hint",
-                )
+        from rich.align import Align
+        from rich.console import RenderableType
+        from rich.panel import Panel
 
-    def action_continue(self) -> None:
-        """Dismiss splash screen and show main app."""
+        yield Static(
+            Align.center(
+                Panel(
+                    SPLASH_LOGO,
+                    border_style="cyan",
+                    padding=(1, 2),
+                ),
+                vertical="middle",
+            ),
+            id="splash-static",
+        )
+
+    def on_mount(self) -> None:
+        """Style the splash screen on mount."""
+        self.styles.background = "#0f0f1a"
+        static = self.query_one("#splash-static", Static)
+        static.styles.width = "100%"
+        static.styles.height = "100%"
+        static.styles.content_align = ("center", "middle")
+
+    def on_key(self) -> None:
+        """Dismiss on any key press."""
         self.app.pop_screen()
 
     def on_click(self) -> None:
-        """Allow clicking anywhere to dismiss."""
-        self.action_continue()
+        """Dismiss on click."""
+        self.app.pop_screen()
 
 
 class ExpenseChart(PlotextPlot):
@@ -723,9 +696,6 @@ class ExpenseTrackerApp(App):
 
     def on_mount(self) -> None:
         """Called when app is mounted."""
-        # Show splash screen first
-        self.push_screen(SplashScreen())
-
         table = self.query_one("#expense-table", DataTable)
         table.cursor_type = "row"
         table.zebra_stripes = True
@@ -738,6 +708,10 @@ class ExpenseTrackerApp(App):
         table.add_column("Date", key="date", width=20)
 
         self._refresh_data()
+
+    def on_ready(self) -> None:
+        """Called when app is ready - show splash screen."""
+        self.push_screen(SplashScreen())
 
     def _refresh_data(self) -> None:
         """Refresh all data from the database."""
