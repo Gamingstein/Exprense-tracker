@@ -21,7 +21,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Generator, Optional
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from textual import on
 from textual.app import App, ComposeResult
 from textual.binding import Binding
@@ -72,10 +72,7 @@ class Expense(BaseModel):
             return v.strip()
         return v
 
-    class Config:
-        """Pydantic configuration."""
-
-        str_strip_whitespace = True
+    model_config = ConfigDict(str_strip_whitespace=True)
 
 
 # =============================================================================
