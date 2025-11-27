@@ -8,3 +8,18 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Database
+*.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+
+# Legacy data files
+expenses.json
