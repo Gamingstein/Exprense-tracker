@@ -25,7 +25,7 @@ from pydantic import BaseModel, Field, field_validator
 from textual import on
 from textual.app import App, ComposeResult
 from textual.binding import Binding
-from textual.containers import Center, Container, Horizontal, Middle, Vertical
+from textual.containers import Container, Horizontal, Vertical
 from textual.screen import ModalScreen, Screen
 from textual.widgets import (
     Button,
@@ -276,18 +276,21 @@ class SplashScreen(Screen):
 
     CSS = """
     SplashScreen {
-        align: center middle;
         background: $background;
     }
 
     #splash-container {
+        width: 100%;
+        height: 100%;
+        align: center middle;
+    }
+
+    #splash-content {
         width: auto;
         height: auto;
-        padding: 1 2;
     }
 
     #splash-logo {
-        text-align: center;
         color: $primary;
     }
 
@@ -313,18 +316,17 @@ class SplashScreen(Screen):
 
     def compose(self) -> ComposeResult:
         """Compose the splash screen."""
-        with Middle():
-            with Center():
-                with Container(id="splash-container"):
-                    yield Static(SPLASH_LOGO, id="splash-logo")
-                    yield Static(
-                        "A Production-Grade TUI Expense Tracker",
-                        id="splash-subtitle",
-                    )
-                    yield Static(
-                        "Press ENTER to continue...",
-                        id="splash-hint",
-                    )
+        with Container(id="splash-container"):
+            with Vertical(id="splash-content"):
+                yield Static(SPLASH_LOGO, id="splash-logo")
+                yield Static(
+                    "A Production-Grade TUI Expense Tracker",
+                    id="splash-subtitle",
+                )
+                yield Static(
+                    "Press ENTER to continue...",
+                    id="splash-hint",
+                )
 
     def action_continue(self) -> None:
         """Dismiss splash screen and show main app."""
