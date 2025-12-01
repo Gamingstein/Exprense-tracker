@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💰 Expense Tracker TUI
+# 💸 Cacheflow
 
 ### A Production-Grade Terminal User Interface for Personal Finance Management
 
@@ -167,7 +167,7 @@ The application follows the **Model-View-Controller (MVC)** architectural patter
 ┌─────────────────────────────────────────────────────────────────┐
 │                         VIEW LAYER                              │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────────┐  │
-│  │ SplashScreen│  │ ExpenseChart│  │   ExpenseTrackerApp     │  │
+│  │ SplashScreen│  │ ExpenseChart│  │     CacheflowApp        │  │
 │  └─────────────┘  └─────────────┘  │  ┌─────────────────────┐│  │
 │                                    │  │ AddExpenseModal     ││  │
 │  ┌─────────────┐  ┌─────────────┐  │  ├─────────────────────┤│  │
@@ -397,7 +397,7 @@ Terminal Formatting
 
 <div align="center">
 
-**[⬆ Back to Top](#-expense-tracker-tui)**
+**[⬆ Back to Top](#-cacheflow)**
 
 Made with ❤️ by **Gamingstein**
 

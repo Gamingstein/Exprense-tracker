@@ -1,7 +1,7 @@
 [project]
-name = "expense-tracker"
+name = "cacheflow"
 version = "0.1.0"
-description = "A production-grade TUI expense tracker application"
+description = "A production-grade TUI expense tracking application"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
@@ -13,4 +13,4 @@ dependencies = [
 ]
 
 [project.scripts]
-expense-tracker = "main:run_app"
+cacheflow = "main:run_app"

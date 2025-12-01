@@ -1,6 +1,6 @@
 """
-Production-Grade TUI Expense Tracker Application
-=================================================
+Production-Grade TUI Cacheflow Application
+===========================================
 A fully-featured expense tracker using Textual TUI framework with MVC architecture.
 
 Features:
@@ -233,28 +233,21 @@ class DatabaseError(Exception):
 # ASCII Art Logo
 SPLASH_LOGO = """\
 [bold cyan]
-  ███████╗██╗  ██╗██████╗ ███████╗███╗   ██╗███████╗███████╗
-  ██╔════╝╚██╗██╔╝██╔══██╗██╔════╝████╗  ██║██╔════╝██╔════╝
-  █████╗   ╚███╔╝ ██████╔╝█████╗  ██╔██╗ ██║███████╗█████╗
-  ██╔══╝   ██╔██╗ ██╔═══╝ ██╔══╝  ██║╚██╗██║╚════██║██╔══╝
-  ███████╗██╔╝ ██╗██║     ███████╗██║ ╚████║███████║███████╗
-  ╚══════╝╚═╝  ╚═╝╚═╝     ╚══════╝╚═╝  ╚═══╝╚══════╝╚══════╝
-
-  ████████╗██████╗  █████╗  ██████╗██╗  ██╗███████╗██████╗
-  ╚══██╔══╝██╔══██╗██╔══██╗██╔════╝██║ ██╔╝██╔════╝██╔══██╗
-     ██║   ██████╔╝███████║██║     █████╔╝ █████╗  ██████╔╝
-     ██║   ██╔══██╗██╔══██║██║     ██╔═██╗ ██╔══╝  ██╔══██╗
-     ██║   ██║  ██║██║  ██║╚██████╗██║  ██╗███████╗██║  ██║
-     ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝
+   ██████╗ █████╗  ██████╗██╗  ██╗███████╗███████╗██╗      ██████╗ ██╗    ██╗
+  ██╔════╝██╔══██╗██╔════╝██║  ██║██╔════╝██╔════╝██║     ██╔═══██╗██║    ██║
+  ██║     ███████║██║     ███████║█████╗  █████╗  ██║     ██║   ██║██║ █╗ ██║
+  ██║     ██╔══██║██║     ██╔══██║██╔══╝  ██╔══╝  ██║     ██║   ██║██║███╗██║
+  ╚██████╗██║  ██║╚██████╗██║  ██║███████╗██║     ███████╗╚██████╔╝╚███╔███╔╝
+   ╚═════╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝╚══════╝╚═╝     ╚══════╝ ╚═════╝  ╚══╝╚══╝
 [/bold cyan]
 
-[bold magenta]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/bold magenta]
+[bold magenta]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/bold magenta]
 
-[bold yellow]            ✨ Created by Gamingstein ✨[/bold yellow]
+[bold yellow]                    ✨ Created by Gamingstein ✨[/bold yellow]
 
-[dim]         A Production-Grade TUI Expense Tracker[/dim]
+[dim]              A Production-Grade TUI Expense Tracker[/dim]
 
-[bold green]            Press any key to continue...[/bold green]
+[bold green]                    Press any key to continue...[/bold green]
 """
 
 # Default categories for expenses
@@ -282,7 +275,6 @@ class SplashScreen(Screen):
     def compose(self) -> ComposeResult:
         """Compose the splash screen."""
         from rich.align import Align
-        from rich.console import RenderableType
         from rich.panel import Panel
 
         yield Static(
@@ -607,7 +599,7 @@ class TotalDisplay(Static):
 # =============================================================================
 
 
-class ExpenseTrackerApp(App):
+class CacheflowApp(App):
     """Main TUI Application for Expense Tracking."""
 
     CSS = """
@@ -660,7 +652,7 @@ class ExpenseTrackerApp(App):
     }
     """
 
-    TITLE = "Expense Tracker"
+    TITLE = "Cacheflow"
     SUB_TITLE = "Track your expenses with ease"
 
     BINDINGS = [
@@ -777,10 +769,12 @@ class ExpenseTrackerApp(App):
 
             # Get expense title for confirmation
             row_index = table.cursor_coordinate.row
-            title_cell = table.get_cell_at((row_index, 1))
+            from textual.coordinate import Coordinate
 
-            def handle_confirm(confirmed: bool) -> None:
-                if confirmed:
+            title_cell = table.get_cell_at(Coordinate(row_index, 1))
+
+            def handle_confirm(confirmed: bool | None) -> None:
+                if confirmed is True:
                     try:
                         if self.db.delete_expense(expense_id):
                             self._refresh_data()
@@ -809,7 +803,7 @@ class ExpenseTrackerApp(App):
 
 def run_app() -> None:
     """Entry point for running the application."""
-    app = ExpenseTrackerApp()
+    app = CacheflowApp()
     app.run()
 
 
